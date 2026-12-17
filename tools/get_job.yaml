@@ -1,0 +1,23 @@
+identity:
+  name: get_job
+  author: ltrix07
+  label:
+    en_US: Get job
+description:
+  human:
+    en_US: Get one job with its full description and the source postings it was merged from.
+  llm: Get one canonical job by id (the `id` from search_jobs) with its description (up to 8000 characters) and the source postings it was merged from. Show users the `url` field.
+parameters:
+  - name: id
+    type: number
+    required: true
+    min: 1
+    label:
+      en_US: Job id
+    human_description:
+      en_US: Job id from Search jobs.
+    llm_description: Job id, the `id` field of a search_jobs result.
+    form: llm
+extra:
+  python:
+    source: tools/get_job.py

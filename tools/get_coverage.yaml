@@ -1,0 +1,13 @@
+identity:
+  name: get_coverage
+  author: ltrix07
+  label:
+    en_US: Get coverage
+description:
+  human:
+    en_US: Which platforms JobSweep indexes, with employer and open job counts.
+  llm: Index coverage - every source platform (ATS) with its key, status, number of employers and open jobs, largest first. Use it to find platform keys for search_jobs or to tell how big the index is.
+parameters: []
+extra:
+  python:
+    source: tools/get_coverage.py

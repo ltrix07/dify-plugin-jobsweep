@@ -1,0 +1,19 @@
+[project]
+name = "dify-plugin-jobsweep"
+version = "0.0.1"
+description = "Dify tool plugin for JobSweep: search open jobs from company career sites."
+requires-python = ">=3.12"
+dependencies = ["dify_plugin>=0.9.0,<0.10.0", "requests>=2.31,<3"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -1,0 +1,171 @@
+identity:
+  name: search_jobs
+  author: ltrix07
+  label:
+    en_US: Search jobs
+description:
+  human:
+    en_US: Search deduplicated open jobs from company career sites by keywords, location, work mode, salary and age.
+  llm: Search open jobs from 100,000+ company career sites (one result per job, duplicates merged). Returns a page of jobs and a next_cursor. Show users the `url` field, which opens the job on jobsweep.works. Without an API key a page has at most 25 results.
+parameters:
+  - name: q
+    type: string
+    required: false
+    label:
+      en_US: Keywords
+    human_description:
+      en_US: 'Full-text query: "quoted phrases", OR, -exclude and (parentheses). Empty means no text filter, newest first.'
+    llm_description: 'Full-text query in web search syntax: "quoted phrases", OR, -exclude and (parentheses), for example `python (django OR fastapi) -intern`. Empty means no text filter and newest first.'
+    form: llm
+  - name: location
+    type: string
+    required: false
+    label:
+      en_US: Location
+    human_description:
+      en_US: Comma-separated parts, all must match. A country name matches the parsed country (use it to filter by country), a US state its name or code, anything else the raw location text.
+    llm_description: 'Comma-separated parts, all must match: a country name (e.g. Germany) matches the parsed country, a US state its name or code, any other part the raw location text (e.g. "Berlin, Germany").'
+    form: llm
+  - name: remote
+    type: select
+    required: false
+    label:
+      en_US: Work mode
+    human_description:
+      en_US: Work mode stated by the employer. "unknown" matches jobs that state none (about two in three).
+    llm_description: "Work mode as stated by the employer: remote, hybrid, onsite, or unknown for jobs that state none (about two in three)."
+    form: llm
+    options:
+      - value: remote
+        label:
+          en_US: Remote
+      - value: hybrid
+        label:
+          en_US: Hybrid
+      - value: onsite
+        label:
+          en_US: On-site
+      - value: unknown
+        label:
+          en_US: Not stated
+  - name: company
+    type: string
+    required: false
+    label:
+      en_US: Company
+    human_description:
+      en_US: Company name contains (case-insensitive).
+    llm_description: Company name contains (case-insensitive).
+    form: llm
+  - name: employment_type
+    type: select
+    required: false
+    label:
+      en_US: Employment type
+    human_description:
+      en_US: Exact employment type.
+    llm_description: Exact employment type.
+    form: llm
+    options:
+      - value: full_time
+        label:
+          en_US: Full time
+      - value: part_time
+        label:
+          en_US: Part time
+      - value: contract
+        label:
+          en_US: Contract
+      - value: temporary
+        label:
+          en_US: Temporary
+      - value: internship
+        label:
+          en_US: Internship
+      - value: other
+        label:
+          en_US: Other
+  - name: platform
+    type: string
+    required: false
+    label:
+      en_US: Platform
+    human_description:
+      en_US: Source platform key, for example greenhouse, lever, ashby or workday (see Get coverage).
+    llm_description: Source platform key such as greenhouse, lever, ashby or workday. get_coverage lists the keys.
+    form: llm
+  - name: max_age_days
+    type: number
+    required: false
+    min: 1
+    max: 3650
+    label:
+      en_US: Maximum age (days)
+    human_description:
+      en_US: Only jobs posted at most this many days ago. Employers often leave postings up for months; 30 or 90 hides stale ones.
+    llm_description: Only jobs at most this many days old. Employers often leave postings up for months, so max_age_days=30 or 90 hides stale ones.
+    form: llm
+  - name: has_salary
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Salary stated
+    human_description:
+      en_US: Only jobs whose posting states a salary.
+    llm_description: Only jobs whose posting states a salary.
+    form: llm
+  - name: min_salary
+    type: number
+    required: false
+    min: 1
+    max: 10000000
+    label:
+      en_US: Minimum yearly salary
+    human_description:
+      en_US: Only jobs whose posted range reaches this yearly amount in the salary currency (USD unless set). Hourly to monthly pay is converted.
+    llm_description: Only jobs whose posted salary range reaches this yearly amount in salary_currency (USD unless given). Hourly, daily, weekly and monthly pay is converted; a salary without a stated period never matches.
+    form: llm
+  - name: salary_currency
+    type: string
+    required: false
+    label:
+      en_US: Salary currency
+    human_description:
+      en_US: ISO 4217 code such as EUR; only jobs with a salary in it.
+    llm_description: ISO 4217 currency code such as EUR; only jobs with a salary in it.
+    form: llm
+  - name: include_closed
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Include closed jobs
+    human_description:
+      en_US: Also return jobs that are no longer open.
+    llm_description: Also return jobs that are no longer open.
+    form: form
+  - name: limit
+    type: number
+    required: false
+    default: 10
+    min: 1
+    max: 100
+    label:
+      en_US: Results per page
+    human_description:
+      en_US: Page size, up to 25 without an API key and up to 100 with one.
+    llm_description: Page size, 1 to 25 without an API key, up to 100 with one.
+    form: form
+  - name: cursor
+    type: string
+    required: false
+    label:
+      en_US: Cursor
+    human_description:
+      en_US: The next_cursor value of the previous page, to get the next page.
+    llm_description: The next_cursor value from the previous response, to fetch the next page of the same search.
+    form: llm
+extra:
+  python:
+    source: tools/search_jobs.py

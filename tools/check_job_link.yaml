@@ -1,0 +1,22 @@
+identity:
+  name: check_job_link
+  author: ltrix07
+  label:
+    en_US: Check job link
+description:
+  human:
+    en_US: Check how long a job link has been open and whether the same job was posted before.
+  llm: Posting history for a job link (apply or source link, or a jobsweep.works job link) a user pastes - how long it has been open, whether it is still open and whether the same title at the company appeared before. `report` is null when the link is not in the index. Status `unverified` means the source was not re-checked for over 3 days, so it cannot be confirmed as open.
+parameters:
+  - name: url
+    type: string
+    required: true
+    label:
+      en_US: Job link
+    human_description:
+      en_US: Link to a job posting.
+    llm_description: Link to a job posting (http or https).
+    form: llm
+extra:
+  python:
+    source: tools/check_job_link.py
