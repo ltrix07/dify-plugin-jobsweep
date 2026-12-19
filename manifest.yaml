@@ -7,6 +7,11 @@ label:
 description:
   en_US: Search open jobs from 100,000+ company career sites, check whether a job link is still open, and see index coverage.
 icon: icon.svg
+repo: https://github.com/ltrix07/dify-plugin-jobsweep
+contact: support@jobsweep.works
+tags:
+  - search
+  - productivity
 resource:
   memory: 268435456
   permission: {}
